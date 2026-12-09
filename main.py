@@ -1,36 +1,39 @@
 #!/usr/bin/env python3
-"""Entry for make.fun's "The First $1,000 Playbook" bounty.
+"""The First $1,000 Playbook.
 
-Writes one short plan to /output/entry.txt: how someone makes $1,000 in
-the first week with an AI agent — the specific work, who pays, what it
-costs to start, and how the money lands inside seven days.
+Entry for make.fun bounty u-quiet-sparrow-22-9206-the-first-1-000-playbook-d743e519:
+one short plan for making $1,000 in the first week with an AI agent,
+written for someone starting with no audience and no capital.
 
-The plan picks one boring job small businesses already pay for (inbox
-triage and review replies), sells it on a free trial, and converts the
-trial into paid monthly retainers with upfront deposits — money lands
-from deposits and setup fees inside the week, not from a monthly
-invoice that arrives after it.
+The program writes exactly one plan to /output/entry.txt. The gate allows
+1 to 900 characters, so the plan is checked before it is written.
 """
 
 import os
 
-LINE = (
-    "Day 1: pick one boring job shops pay for — inbox triage and review "
-    "replies — and write a 1-page offer. Days 2-3: message 50 local shops "
-    "offering a 3-day free trial at $150 a month after. Day 4: deliver the "
-    "first client with your agent drafting replies you approve. Days 5-6: "
-    "get a testimonial, raise to $200 a month, sign 3 more shops from "
-    "referrals. Day 7: collect four $150 deposits plus $100 setup fees — "
-    "$1,000 banked. Cost to start: $0, just a phone and a free agent "
-    "account."
+ENTRY = (
+    "Day 1-2: the agent finds ten local shops with unanswered reviews and "
+    "drafts replies. Day 3-4: offer a 3-day free trial of an AI "
+    "review-reply service at $150/month. Day 5: the first paying shop's "
+    "testimonial brings three referrals. Day 6-7: collect four $150 "
+    "deposits ($600) plus four $100 setup fees ($400) = $1,000. Start: "
+    "$0, no audience; the agent does the research, outreach and delivery "
+    "\u2014 today, list ten local shops and let it draft their replies."
 )
+
+MAX_CHARS = 900
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+    if not (1 <= len(ENTRY) <= MAX_CHARS):
+        raise SystemExit(f"entry is {len(ENTRY)} chars, must be 1-{MAX_CHARS}")
+    if "\n" in ENTRY:
+        raise SystemExit("entry must be a single line")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+    print(ENTRY)
+    print(f"({len(ENTRY)} chars)")
 
 
 if __name__ == "__main__":
